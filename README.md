@@ -2,6 +2,8 @@
 
 A personal site for Sanket Shah, head of investment at Polaris Fund. It is a draft for Sanket to read.
 
+**Live draft: https://saitec.github.io/sanket-folio-2027/**
+
 A coin turns the internet, and the internet turns the world. The see-through machines are rendered in Blender and moved in the browser on a canvas. The parts that turn (`src/lib/lathe.ts`) are lit live by a shader, so the light stays where it is while the metal goes round.
 
 ![The opening, by day](docs/hero-light.jpg)
@@ -33,12 +35,13 @@ npm run build && npm run check
 - **Update the numbers:** the page shows the day they were taken, so change the data and the sentence that quotes it together.
 - **Before every push:** `npm run build && npm run check`. The check opens the real page on a laptop and a phone and presses everything. It needs Playwright with Chromium.
 
-## Before the site goes live
+- **How it goes live:** every push to `main` is built, checked and copied to the `gh-pages` branch by `.github/workflows/live.yml`, which then compares the live files with the build. By hand: `npm run build && bash tools/live.sh`.
+- **More on changing things:** `CONTRIBUTING.md`.
 
-The code is public. The site itself is not hosted anywhere yet.
+## Before it stops being a draft
 
 - Sanket reads every line and says yes.
-- Take `noindex` out of `index.html` and the draft line out of `src/content.ts`.
+- Take `noindex` and the word "draft" out of `index.html`, and the draft line out of `src/content.ts`.
 - Ask Polygon and Polaris about their logos, and check the two licences marked in `THIRD-PARTY.md`.
 
 ## Where the facts come from

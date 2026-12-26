@@ -9,6 +9,8 @@ Vite, React, TypeScript, Tailwind. Exported as plain files.
 
 - What does not exist yet is a line drawing (`data/plans.json`, written by the oven from the same shapes as the machine). Pressing it builds it.
 
+- Going live: a push to `main` does it (`.github/workflows/live.yml`). Done means `npm run build && npm run check` passes and the workflow is green.
+
 ## Rules
 
 1. The page says "I", because it is Sanket's. Never put a claim in Sanket's mouth that Sanket has not made in public. Quotes are word for word and linked.
