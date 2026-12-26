@@ -1,0 +1,33 @@
+// npm run build && npm run check: the words, the files, then the page itself in a browser
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { browser, serve } from "./serve.mjs";
+let bad = 0; const ok = (yes, what, more = "") => { console.log(yes ? "ok  " : "BAD ", what, yes ? "" : more); if (!yes) bad++; };
+const html = readFileSync("dist/index.html", "utf8"), words = readFileSync("src/content.ts", "utf8");
+ok(/<h1/.test(html) && !html.includes("<!--app-->"), "the words are in the page before its scripts");
+ok(!/[—–]/.test(words.replace(/^\s*(\/\/|\*).*$/gm, "")), "no long dashes");
+ok(!/\b(he|his|him|she|her|hers)\b/i.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ")), "it speaks as I, not about someone");
+for (const f of ["relief/dollar", "relief/at", "relief/balance", "relief/needle", "pictures/sanket", "pictures/paris"]) ok(existsSync(`dist/${f}.webp`), `picture: ${f}`);
+ok(/noindex/.test(html), "search engines are kept out while it is a draft");
+const all = (d) => readdirSync(d).flatMap((f) => statSync(`${d}/${f}`).isDirectory() ? all(`${d}/${f}`) : [`${d}/${f}`]), size = all("dist").reduce((s, f) => s + statSync(f).size, 0) / 1048576;
+ok(size < 30, `the whole site is ${size.toFixed(1)} MB`);
+for (const f of ["coin", "card", "polaris", "polygon", "drive-wide", "drive-tall"]) ok(existsSync(`dist/stills/${f}.webp`), `still: ${f}`);
+const s = await serve(), b = await browser();
+await Promise.all([["laptop", { width: 1440, height: 900 }], ["phone", { width: 360, height: 780 }]].map(async ([name, viewport]) => {
+  const p = await b.newPage({ viewport, reducedMotion: name === "phone" ? "reduce" : "no-preference" }), trouble = [], away = [];
+  p.on("pageerror", (e) => trouble.push(e.message.slice(0, 160))); p.on("response", (r) => r.status() > 399 && trouble.push(r.status() + r.url())); p.on("request", (r) => /^http/.test(r.url()) && !r.url().startsWith(s.url) && away.push(r.url()));
+  await p.goto(s.url); await p.waitForSelector(".drive canvas[data-live]", { state: "attached", timeout: 30000 });
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: nothing is wider than the screen`);
+  ok(await p.evaluate(() => [...document.querySelectorAll("button,a")].every((e) => (e.getAttribute("aria-label") || e.textContent).trim())), `${name}: every button and link has a name`);
+  const small = await p.evaluate(() => [...document.querySelectorAll("button")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.height < 34 || r.width < 34); }).map((e) => e.outerHTML.slice(0, 80))); ok(!small.length, `${name}: buttons are big enough to hit`, small);
+  const t = p.locator('.swap'); await t.press("Enter"); await p.waitForFunction(() => document.documentElement.dataset.theme === "dark", null, { timeout: 5000 }).catch(() => {}); ok(await p.evaluate(() => document.documentElement.dataset.theme) === "dark", `${name}: the theme switch works from the keyboard`);
+  await p.waitForTimeout(800);
+  await p.locator(".payrun-top .pill").click(); await p.waitForFunction(() => /up to three/.test(document.querySelector(".payrun-say").textContent), null, { timeout: 40000 }).catch(() => {}); ok(/up to three/.test(await p.locator(".payrun-say").textContent()), `${name}: both payments get there`);
+  await p.waitForSelector(".payrun-board canvas[data-live]", { state: "attached", timeout: 15000 }).catch(() => {}); ok(await p.locator(".payrun-board canvas[data-live]").count() === 1, `${name}: the payment boards are drawn`);
+  for (const n of ["Hermez", "Mir", "Miden"]) await p.locator(".teams button", { hasText: n }).click(); ok(await p.locator('.teams [aria-pressed="true"]').count() === 3, `${name}: three teams go in`);
+  await p.locator(".gap .pill").nth(1).click(); await p.waitForFunction(() => /still open/.test(document.querySelector(".gap-do").textContent), null, { timeout: 15000 }).catch(() => {}); ok(/still open/.test(await p.locator(".gap-do").textContent()), `${name}: a fast coin beats the gap`);
+  for (const left = p.locator('.gaps [aria-pressed="false"]'); await left.count();) { await left.first().press("Enter"); await p.waitForTimeout(700); } ok(/easy way/.test(await p.locator(".gaps-done").textContent()), `${name}: six plans get built, from the keyboard`);
+  await p.waitForTimeout(500); ok(await p.evaluate(() => [...document.images].every((i) => !i.complete || i.naturalWidth || !i.currentSrc)), `${name}: no picture is missing`);
+  await p.locator(".mail").click(); await p.waitForTimeout(200); ok((await p.locator(".copied").textContent()).length > 3, `${name}: copying says how it went`);
+  ok(!trouble.length, `${name}: no errors`, trouble); ok(!away.length, `${name}: asks nothing of other sites`, away);
+}));
+await b.close(); s.close(); process.exit(bad ? 1 : 0);

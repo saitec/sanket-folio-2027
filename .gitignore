@@ -1,0 +1,7 @@
+oven/
+node_modules/
+dist/
+tools/oven/out/
+ref/
+__pycache__/
+shots/
