@@ -5,7 +5,7 @@ Vite, React, TypeScript, Tailwind. Exported as plain files.
 - Words: `src/content.ts`. Looks: `src/styles.css`. Sections: `src/components/sections.tsx`.
 - The big machine: `src/components/Drive.tsx`. The others: `Machine.tsx` loads and draws, `rigs.ts` is how each moves. `PayRun.tsx` is the two payments. `Wheel.tsx` is one small wheel in a line of words.
 - Baking machines: `tools/oven/` (`toys.py` is the designs). `python tools/oven/bake.py --draft coin` for a quick look, without `--draft` for the real one. It writes `public/toys/` and `lib/toys.json`. Then `python tools/stills.py` and `node tools/drive.mjs`.
-- Pictures of what you changed: `node tools/shots.mjs phone dark .hero`.
+- Pictures of what you changed: `node tools/shots.mjs phone dark .hero`. For the README: `node tools/gallery.mjs` and `node tools/film.mjs`.
 
 - What does not exist yet is a line drawing (`data/plans.json`, written by the oven from the same shapes as the machine). Pressing it builds it.
 

@@ -137,7 +137,7 @@ h1 { font-size: clamp(2.5rem, 5.75vw, 6.6rem); line-height: 1; } h1 span { displ
 .plan > * { position: absolute; inset: 0; width: 100%; height: 100%; } .plan path { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; opacity: 0.62; stroke-dasharray: 0.9 0.7; transition: opacity 0.4s 0.35s, stroke 0.2s; } .plan path:first-child { opacity: 1; stroke-dasharray: none; }
 @media (hover: hover) { .gaps button:hover .plan path { stroke: var(--orchid); } }
 .plan img { clip-path: inset(100% 0 0 0); transition: clip-path 0.75s cubic-bezier(0.6, 0, 0.2, 1); } .plan[data-built="true"] img { clip-path: inset(0); } .plan[data-built="true"] path { opacity: 0; }
-.plan canvas { opacity: 0; transition: opacity 0.4s 0.3s; } .plan[data-built="true"] canvas { opacity: 1; }
+.plan canvas { opacity: 0; transition: opacity 0.4s 0.7s; } .plan[data-built="true"] canvas { opacity: 1; }
 .gaps-done { min-height: 1.6em; margin-top: 2em; font-size: 1.12em; } .gaps-done a { color: var(--orchid); text-decoration: underline; text-underline-offset: 3px; }
 
 .asked dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3vw; margin-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line); padding-top: 26px; } .asked dt { color: var(--soft); } .asked dd { font-size: 1.3em; line-height: 1.32; letter-spacing: -0.03em; margin-top: 0.7em; text-wrap: pretty; }
