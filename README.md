@@ -4,7 +4,7 @@
 
 **The site of Sanket Shah, head of investment at Polaris Fund. Built out of see-through machines that work.**
 
-### [Open the live draft →](https://saitec.github.io/sanket-folio-2027/)
+**Hosted version:** https://saitec.github.io/sanket-folio-2027/
 
 [![Check and go live](https://github.com/saitec/sanket-folio-2027/actions/workflows/live.yml/badge.svg)](https://github.com/saitec/sanket-folio-2027/actions/workflows/live.yml)
 
